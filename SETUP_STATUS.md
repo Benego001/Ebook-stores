@@ -4,7 +4,7 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 
 | Area | Starting state | Completion evidence |
 | --- | --- | --- |
-| Business identity and copy | Generic placeholders | Pending owner facts |
+| Business identity and copy | In progress | store.config.json set to Global Wellness Organisation, support globalwellnessorganisation@gmail.com, draft health-focused copy. Logo redrawn as SVG from owner's heart-and-leaf design. Domain still empty. |
 | Own GitHub repository | Done | github.com/Benego001/Ebook-stores, branch main. Fresh history from the clean starter (62 files, package.json at root). Claude write access confirmed by a successful push on 2026-12-09. |
 | Domain and Cloudflare | Not configured | Pending own account, DNS and HTTPS |
 | Independent D1 and private R2 | Not created | Pending own resources and privacy checks |
@@ -26,7 +26,11 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 - Claude can read and write the repository and run commands. No Cloudflare access yet, so nothing has been deployed.
 - Owner has not answered the first intake questions yet (business name, domain, email, payment accounts, currency and time zone, books, branding, policies, tracking).
 
+- Owner answers (2026-12-09): name Global Wellness Organisation; no domain yet; support email globalwellnessorganisation@gmail.com; payments via Bachs only; logo supplied; no-refund policy; Meta Pixel and CAPI required.
+- Open issues: Bachs does not collect NGN, so Nigerian buyers cannot pay unless Flutterwave is added. Receipts cannot be sent from a Gmail address; a verified domain sender is needed (Gmail stays the reply and support address). The no-refund notice must still cover undelivered or broken files.
+- Pending: domain name, Bachs account approval and currencies, Flutterwave decision, Pixel ID, base currency and time zone, books, registration status, support response time, checkout reminders.
+
 ### Next actions
-1. Owner answers the intake questions.
-2. Claude fills store.config.json and runs npm run configure once the domain and support email are known.
-3. Owner creates or confirms the Cloudflare account and domain; Claude guides the DNS check and Workers Builds connection.
+1. Owner picks and buys a domain (Cloudflare Registrar suggested), then Claude runs npm run configure.
+2. Owner confirms which Bachs currencies are approved and decides on Flutterwave for NGN.
+3. Owner supplies the Meta Pixel ID; the CAPI token goes into the owner portal later.
