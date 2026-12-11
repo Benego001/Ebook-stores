@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ebook-store",
+  "name": "globalwellness-store",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-10",
   "workers_dev": false,
@@ -12,21 +12,26 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
-  "routes": [],
+  "routes": [
+    {
+      "pattern": "globalwellnessorg.online",
+      "custom_domain": true
+    }
+  ],
   "vars": {
-    "PUBLIC_ORIGIN": "https://store.example.invalid"
+    "PUBLIC_ORIGIN": "https://globalwellnessorg.online"
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "ebook-store",
+      "database_name": "globalwellness-store",
       "migrations_dir": "migrations"
     }
   ],
   "r2_buckets": [
     {
       "binding": "FILES",
-      "bucket_name": "ebook-files"
+      "bucket_name": "globalwellness-books"
     }
   ],
   "triggers": {

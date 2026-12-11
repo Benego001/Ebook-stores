@@ -6,8 +6,8 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 | --- | --- | --- |
 | Business identity and copy | In progress | store.config.json set to Global Wellness Organisation, support globalwellnessorganisation@gmail.com, draft health-focused copy. Logo redrawn as SVG from owner's heart-and-leaf design. Domain still empty. |
 | Own GitHub repository | Done | github.com/Benego001/Ebook-stores, branch main. Fresh history from the clean starter (62 files, package.json at root). Claude write access confirmed by a successful push on 2026-12-09. |
-| Domain and Cloudflare | Not configured | Pending own account, DNS and HTTPS |
-| Independent D1 and private R2 | Not created | Pending own resources and privacy checks |
+| Domain and Cloudflare | In progress | Domain globalwellnessorg.online (Namecheap), nameservers moved to owner's Cloudflare account per owner on 2026-12-11. npm run configure set custom-domain route and PUBLIC_ORIGIN https://globalwellnessorg.online. Not deployed yet. |
+| Independent D1 and private R2 | Named, not created | Worker globalwellness-store, D1 globalwellness-store, R2 globalwellness-books. Created by npm run deploy on first Workers Build. |
 | Owner login and authenticator | Not initialized | Pending private setup |
 | Catalog, covers and PDFs | Empty | Pending owner uploads |
 | Provider and currencies | Disabled | Pending approval, own keys and sandbox verification |
@@ -34,3 +34,8 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 1. Owner picks and buys a domain (Cloudflare Registrar suggested), then Claude runs npm run configure.
 2. Owner confirms which Bachs currencies are approved and decides on Flutterwave for NGN.
 3. Owner supplies the Meta Pixel ID; the CAPI token goes into the owner portal later.
+
+### 2026-12-11
+- Owner bought globalwellnessorg.online (plans a .com later for Brevo bulk email) and added it to Cloudflare.
+- Configured domain and resource names; npm run check, npm test (107/107) and npm run build (dry run) passed.
+- Next: owner enables R2 billing, connects this repo in Workers Builds (Worker name globalwellness-store, build command npm run check, deploy command npm run deploy), and sets AUTHOR_INITIAL_PASSWORD as a private build variable.

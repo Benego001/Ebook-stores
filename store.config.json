@@ -5,10 +5,10 @@
   "homepage_intro": "Browse our health and wellness ebooks, choose the guide you need and start reading right after secure payment.",
   "catalog_intro": "Search our guides by title or health topic.",
   "support_email": "globalwellnessorganisation@gmail.com",
-  "domain": "",
-  "worker_name": "ebook-store",
-  "database_name": "ebook-store",
-  "bucket_name": "ebook-files",
+  "domain": "globalwellnessorg.online",
+  "worker_name": "globalwellness-store",
+  "database_name": "globalwellness-store",
+  "bucket_name": "globalwellness-books",
   "logo_url": "/books/assets/logo.svg",
   "deployment_mode": "custom-domain"
 }
