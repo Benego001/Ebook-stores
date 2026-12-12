@@ -78,7 +78,15 @@ export function sanitizeHtml(value) {
   const html=String(value||'').slice(0,100000).replace(/<(script|style|iframe|object|svg|math)[\s\S]*?<\/\1\s*>/gi,'');
   return html.split(/(<[^>]*>)/g).map(part=>{
     if(!part.startsWith('<'))return part.replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const m=part.match(/^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i);if(!m||!allowedTags.has(m[2].toLowerCase()))return '';
+    const m=part.match(/^<\s*(\/?)\s*([a-z0-9]+)([^>]*)>$/i);
+    if(m&&m[2].toLowerCase()==='img'){
+      if(m[1])return '';
+      const src=(m[3].match(/\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)')/i)||[]).slice(1).find(Boolean)||'';
+      if(!/^\/books\/api\/cover\/[A-Za-z0-9_-]+\.webp$/.test(src))return '';
+      const alt=((m[3].match(/\balt\s*=\s*(?:"([^"]*)"|'([^']*)')/i)||[]).slice(1).find(v=>v!==undefined)||'').slice(0,200);
+      return `<img src="${src}" alt="${escapeHtml(alt)}" loading="lazy">`;
+    }
+    if(!m||!allowedTags.has(m[2].toLowerCase()))return '';
     const tag=m[2].toLowerCase();if(m[1])return tag==='br'?'':`</${tag}>`;
     const sm=m[3].match(/\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/i), styles=[];
     for(const rule of (sm?(sm[1]||sm[2]||''):'').split(';')){
