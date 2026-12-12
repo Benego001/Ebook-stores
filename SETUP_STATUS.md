@@ -56,3 +56,6 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 - Owner decisions 2026-12-12: first book "7 Natural Steps to Lower Blood Pressure" at NGN 5,000; refund policy is a 30-day money-back guarantee that the owner honours (replaces the earlier "no refunds" answer); owner confirmed the three reader screenshots are real.
 - Image support for book descriptions added and deployed (commit 0f500af).
 - Book draft started in the portal by Claude (title, link, subtitle, author, category, price, card summary, sales copy). Owner to upload cover, PDF and the three reader images, then save.
+- 2026-12-13: book saved with new cover (title matches PDF), red opening headline, 3 reader images, 300 genuine earlier Selar sales. Owner uploaded the private PDF; book available.
+- Sandbox purchase in GHS 43.54 (MTN Mobile Money sandbox) succeeded end to end: Bachs confirmed, download page opened, PDF link returned application/pdf 686,030 bytes (same as the source file). Public sales count stayed at 300, so test sales are excluded as intended.
+- Not yet verified: receipt email (Resend not configured). Remaining before live: Resend domain, Bachs business verification and live key/webhook, policies, Workers Paid, Meta Pixel/CAPI, switch to live, one real purchase.
