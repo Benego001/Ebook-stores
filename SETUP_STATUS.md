@@ -53,3 +53,6 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 - Checkout mode set to Test. Ready currencies in test mode: GHS, KES, MWK, RWF, TZS, UGX, XAF, XOF, ZMW. NGN inactive (no Flutterwave).
 - Bachs live payments still need the owner's business verification ("Name someone else to act for the business").
 - Next: first book (cover, PDF, descriptions, price), Resend sending domain, sandbox test purchase, Meta Pixel/CAPI, policies.
+- Owner decisions 2026-12-12: first book "7 Natural Steps to Lower Blood Pressure" at NGN 5,000; refund policy is a 30-day money-back guarantee that the owner honours (replaces the earlier "no refunds" answer); owner confirmed the three reader screenshots are real.
+- Image support for book descriptions added and deployed (commit 0f500af).
+- Book draft started in the portal by Claude (title, link, subtitle, author, category, price, card summary, sales copy). Owner to upload cover, PDF and the three reader images, then save.
