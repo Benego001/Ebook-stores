@@ -44,3 +44,7 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 - Cloudflare Worker was created as ebook-stores with default build settings (npm run build / npx wrangler deploy, no build variables), so builds failed on the Worker name mismatch and setup never ran. Changed worker_name to ebook-stores.
 - Owner to set build command npm run check, deploy command npm run deploy, add AUTHOR_INITIAL_PASSWORD (encrypted) and add Account D1 Edit to the "ebook-stores build token", then retry.
 - Old parking DNS records removed by owner; domain not yet attached to the Worker.
+- Claude set build command npm run check and deploy command npm run deploy in Workers Builds; build token already had Account D1 Edit. Owner added AUTHOR_INITIAL_PASSWORD as an encrypted build secret.
+- Build 2eeeaa6a succeeded: setup created secrets, applied D1 migrations, verified private R2, uploaded Worker and attached custom domain globalwellnessorg.online.
+- Verified live in a browser: storefront https://globalwellnessorg.online/books/ shows Global Wellness Organisation branding and empty catalog; owner portal https://globalwellnessorg.online/books/author/ shows the login form.
+- Next: owner logs in, changes password, enables authenticator, saves recovery codes; then Bachs keys and webhooks, Resend domain, Meta Pixel/CAPI, policies, first book.
