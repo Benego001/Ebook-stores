@@ -67,9 +67,9 @@ async function handle(env,req,ctx) {
   }
   if(relative==='/author'||relative==='/author/'){const asset=await env.ASSETS.fetch(new Request(url.origin+'/author.html',req));return new HTMLRewriter().on('[data-store-name]',{element(el){el.setInnerContent(escapeHtml(BRAND.store_name));}}).on('title',{element(el){el.setInnerContent('Author Portal | '+escapeHtml(BRAND.store_name));}}).on('img',{element(el){el.setAttribute('src',BRAND.logo_url);el.setAttribute('alt',BRAND.store_name);}}).transform(asset);}
   const slug=decodeURIComponent(relative.replace(/^\//,'').replace(/\/$/,''));
-  const config={page:'home',book:null,preview:false,base:BASE,api:BASE+'/api',assets:BASE+'/assets/',logo:BRAND.logo_url,store_name:BRAND.store_name,tagline:BRAND.tagline,homepage_title:BRAND.homepage_title,homepage_intro:BRAND.homepage_intro,catalog_intro:BRAND.catalog_intro,support_email:BRAND.support_email,books:SEED_BOOKS};
+  const config={page:'home',book:null,preview:false,base:BASE,api:BASE+'/api',assets:BASE+'/assets/',logo:BRAND.logo_url,store_name:BRAND.store_name,tagline:BRAND.tagline,homepage_title:BRAND.homepage_title,homepage_intro:BRAND.homepage_intro,catalog_intro:BRAND.catalog_intro,support_email:BRAND.support_email,refund_days:Number(BRAND.refund_days)||0,seller_country:BRAND.seller_country||'',books:SEED_BOOKS};
   let title=BRAND.store_name+' | The Bookshop',description=BRAND.tagline,image=BRAND.logo_url;
-  if(['checkout','download','contact','privacy'].includes(slug)){config.page=slug;title=slug[0].toUpperCase()+slug.slice(1)+' | '+BRAND.store_name;}
+  if(['checkout','download','contact','privacy','terms'].includes(slug)){config.page=slug;title=(slug==='terms'?'Terms and refunds':slug[0].toUpperCase()+slug.slice(1))+' | '+BRAND.store_name;}
   else if(slug){
     const row=await env.DB.prepare('SELECT * FROM books WHERE slug=? AND active=1').bind(slug).first();
     if(!row){const alias=await env.DB.prepare('SELECT b.slug FROM slug_aliases a JOIN books b ON b.id=a.book_id WHERE a.slug=? AND b.active=1').bind(slug).first();if(alias)return Response.redirect(url.origin+BASE+'/'+alias.slug+'/'+url.search,301);return new Response('This book is no longer available. Browse the bookshop at /books/.',{status:404});}

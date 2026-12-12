@@ -10,5 +10,7 @@
   "database_name": "globalwellness-store",
   "bucket_name": "globalwellness-books",
   "logo_url": "/books/assets/logo.svg",
-  "deployment_mode": "custom-domain"
+  "deployment_mode": "custom-domain",
+  "refund_days": 30,
+  "seller_country": "Nigeria"
 }
