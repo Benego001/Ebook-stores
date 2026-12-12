@@ -48,3 +48,8 @@ Track public progress only. Do not add secrets, recovery codes, buyer data or pr
 - Build 2eeeaa6a succeeded: setup created secrets, applied D1 migrations, verified private R2, uploaded Worker and attached custom domain globalwellnessorg.online.
 - Verified live in a browser: storefront https://globalwellnessorg.online/books/ shows Global Wellness Organisation branding and empty catalog; owner portal https://globalwellnessorg.online/books/author/ shows the login form.
 - Next: owner logs in, changes password, enables authenticator, saves recovery codes; then Bachs keys and webhooks, Resend domain, Meta Pixel/CAPI, policies, first book.
+- Owner signed in, changed the initial password, enabled authenticator login and stored recovery codes privately.
+- Bachs sandbox: Claude created webhook destination "Wellness store sandbox" -> /books/api/bachs/webhook/test with checkout.completed, checkout.expired, collection.succeeded, collection.failed, collection.underpaid. Owner created a sandbox API key scoped to Payments: Write only (no payouts) and saved key and signing secret in the portal. Portal key check: accepted.
+- Checkout mode set to Test. Ready currencies in test mode: GHS, KES, MWK, RWF, TZS, UGX, XAF, XOF, ZMW. NGN inactive (no Flutterwave).
+- Bachs live payments still need the owner's business verification ("Name someone else to act for the business").
+- Next: first book (cover, PDF, descriptions, price), Resend sending domain, sandbox test purchase, Meta Pixel/CAPI, policies.
